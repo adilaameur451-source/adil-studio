@@ -34,7 +34,7 @@ try{
  let atlas=document.createElement('canvas');atlas.width=3072;atlas.height=1536;
  let a=atlas.getContext('2d');a.fillStyle='#171719';a.fillRect(0,0,3072,1536);
  let map=new T.CanvasTexture(atlas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
- let pics=['adil.png','assets/marbell/collection.webp','LinkedIn-Adil.png',...projects.flatMap(p=>p.images.slice(0,2).map(i=>'assets/'+p.folder+'/'+i+'.webp'))];
+ let pics=['adil.png','assets/marbell/collection.webp','LinkedIn-Adil.png',...projects.flatMap(p=>p.images.slice(0,2).map(i=>projectImage(p,i)))];
  pics.forEach((src,n)=>{let im=new Image();im.onload=()=>{
  for(let i=0;i<48;i++){let idx=(i*7+Math.floor(i/8))%pics.length;
  if(i===17||i===26)idx=0;if(i===18||i===25)idx=1;if(idx!==n)continue;
@@ -62,7 +62,7 @@ stack.id='stack';$('#work').before(stack);
 [0,3,1,2,4,5].forEach((id,i)=>{
  const p=projects[id],card=document.createElement('button');
  card.style.setProperty('--n',i);
- card.innerHTML='<span>0'+(i+1)+' / 06　↗</span><strong>'+p.name+'</strong><span>'+p.tech.slice(0,3).join(' · ')+'</span><img alt="" loading="lazy" src="assets/'+p.folder+'/'+p.images[0]+'.webp">';
+ card.innerHTML='<span>0'+(i+1)+' / 06　↗</span><strong>'+p.name+'</strong><span>'+p.tech.slice(0,3).join(' · ')+'</span><img alt="" loading="lazy" src="'+projectImage(p,p.images[0])+'">';
  card.onclick=()=>{drag=false;rail.children[i].click()};stack.append(card)
 });
 if(!reduced){

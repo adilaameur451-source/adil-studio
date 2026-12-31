@@ -1,3 +1,4 @@
+const projectImage=(p,file)=>'assets/'+p.folder+'/'+file+(file.includes('.')?'':'.webp');
 const $=s=>document.querySelector(s),v=$('video'),c=$('#portrait'),rail=$('#rail'),dialog=$('dialog'),nav=$('nav'),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let fr=false,pos=0,drag=false,down,offset,seen=false;
 function seek(){if(!reduced&&v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-pos*(v.duration-.06))>.035)v.currentTime=pos*(v.duration-.06)}
@@ -30,7 +31,7 @@ nav.onclick=$('#menu').onclick=()=>{nav.hidden=!nav.hidden;$('#menu').textConten
 onkeydown=e=>{if(e.key==='Escape'&&!nav.hidden)$('#menu').click()};
 const desc=['Boutique Shopify de pochettes et mallettes à verrou biométrique. Une démonstration du capteur précède le choix du modèle et de sa couleur.','Bibliothèque collaborative pour découvrir des recettes, enregistrer ses favoris et partager ses créations.','Boutique YouCan adaptée au mobile, avec ingrédients, questions fréquentes et commande directe.','Application d’analyse vidéo qui repère les articulations et estime la vitesse à partir de la taille de référence et de la fréquence des images.','Menu numérique pour un snack à Casablanca avec catégories, tarifs et commande via Glovo.','Portail de l’ISTA Roches Noires présentant les formations et la vie sur le campus.'];
 for(let i of [0,3,1,2,4,5]){
-let p=projects[i],b=document.createElement('button'),photo=x=>'<img draggable="false" loading="lazy" src="assets/'+p.folder+'/'+x+'.webp" alt="'+p.name+'">';
+let p=projects[i],b=document.createElement('button'),photo=x=>'<img draggable="false" loading="lazy" src="'+projectImage(p,x)+'" alt="'+p.name+'">';
 b.innerHTML=photo(p.images[0])+p.name+' ↗';rail.append(b);b.onclick=()=>{if(drag)return;
 $('dialog div').innerHTML='<h3>'+p.name+'</h3><p>'+tr(p.description,desc[i])+'</p><small>'+p.tech.slice(0,4).join(' · ')+'</small>'+(p.site?'<a target="_blank" href="'+p.site+'">'+tr('Visit website','Voir le site')+' ↗</a>':'<br>')+p.images.map(photo).join('');dialog.showModal();dialog.scrollTop=0}}
 $('#close').onclick=()=>dialog.close();

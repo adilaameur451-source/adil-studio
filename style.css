@@ -47,5 +47,3 @@ dialog h3{font-size:clamp(24px,4vw,46px);margin:26px 0 15px;letter-spacing:-.04e
 #about .story p{margin:0;color:#dad8df;font:400 clamp(17px,1.35vw,24px)/1.6 Inter,Arial,sans-serif}
 #about a{margin:0 8px 10px 0}#about a[href^=mailto]{background:#eeeae2;color:#161122}
 @media(max-width:760px){#about .story{grid-template-columns:1fr;gap:20px}#about a{padding:12px 14px;font-size:14px}}
-.cvIntro{display:grid;grid-template-columns:24% 1fr;gap:5vw;align-items:center}.cvIntro img{width:100%;border-radius:16px}.cvIntro>div{min-width:0}#about .cvIntro h2{width:auto;margin:2vw 0;font-size:7vw}.cvIntro .lead{margin:0}
-@media(max-width:760px){.cvIntro{display:block}.cvIntro img{width:125px;margin-bottom:16px}#about .cvIntro h2{font-size:11vw;margin:18px 0}}

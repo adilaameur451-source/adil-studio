@@ -7,7 +7,7 @@ player.removeAttribute('src');player.preload='none';show.append(player);
 function sync(){if(pos>.32&&!player.hasAttribute('src'))player.src=v.src;if(player.readyState>=2&&!player.seeking&&Math.abs(player.currentTime-pos*(player.duration-.06))>.05)player.currentTime=pos*(player.duration-.06)}
 player.onloadeddata=player.onseeked=sync;
 function scrollFilm(){
-pos=Math.min(1,Math.max(0,scrollY/($('#film').offsetHeight-$('#stage').offsetHeight)));
+pos=Math.min(1,Math.max(0,(scrollY-$("#film").offsetTop)/($('#film').offsetHeight-$('#stage').offsetHeight)));
 let t=reduced?0:pos;
 let z=Math.min(1,t/.68),fade=Math.max(0,Math.min(1,(t-.4)/.24));
 c.style.transform='translateY('+z*6+'vh) scale('+Math.pow(5,z*z)+')';
@@ -15,7 +15,7 @@ mirror.style.opacity=.58+.42*z;
 show.style.opacity=fade;show.style.transform='scale('+(1.26-.26*t)+')';if(!reduced)sync();
 $('#letters').style.transform='scale('+(1+t)+') rotate('+t*9+'deg)';
 for(let e of document.querySelectorAll('aside,.hint')){e.style.opacity=Math.max(0,1-t*3);e.style.pointerEvents=t>.35?'none':''}
-$('#reveal').style.opacity=Math.min(1,Math.max(0,t*5-4.2));$('header').classList.toggle('dark',pos>.41||!nav.hidden);seek()}
+$('#reveal').style.opacity=Math.min(1,Math.max(0,t*5-4.2));$('header').classList.toggle('dark',scrollY<$('#film').offsetTop-35||pos>.41||!nav.hidden);seek()}
 onscroll=scrollFilm;onresize=scrollFilm;scrollFilm();
 const tr=(en,f)=>fr?f:en,certs=['Full-Stack Development 101','Introduction to MERN Stack','GitHub Basics','SEO, Data & IA','Orange Digital Center AI Week','WordPress & IA'];
 function stats(t){$('#stats').innerHTML=[tr('Projects','Projets'),tr('Certificates','Certificats'),tr('Languages','Langues')].map((s,i)=>'<div><b>0'+Math.round(t*(i===2?3:6))+'</b>'+s+'</div>').join('')}

@@ -44,8 +44,20 @@ skills.forEach(([name],i)=>{
 });
 const events=[
 ['2025','I started studying Digital Development at ISTA Roches Noires in Casablanca and worked on SportSense AI.','J’ai commencé ma formation en développement digital à l’ISTA Roches Noires à Casablanca et travaillé sur SportSense AI.'],
-['2026','I worked on online stores including Marbell and Pharmadev and explored AI and SEO with Orange Digital Center.','J’ai travaillé sur les boutiques Marbell et Pharmadev et approfondi l’IA et le référencement avec Orange Digital Center.']];
-function timeline(i){year=i;$('#milestone').textContent=events[i][1+Number(fr)];all('#years button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+['2026','I built two online stores as a freelancer, Marbell on Shopify and Pharmadev on YouCan.','J’ai réalisé deux boutiques en freelance, Marbell sur Shopify et Pharmadev sur YouCan.']];
+function timeline(i){
+ year=i;
+ const m=$('#milestone');
+ m.replaceChildren();
+ if(i===0)m.textContent=events[i][1+Number(fr)];
+ else {
+  add(m,'small','',tr('FREELANCE PROJECTS','PROJETS FREELANCE'));
+  m.append(events[i][1+Number(fr)]);
+  const label=add(m,'small','',tr('TRAINING','FORMATION'));
+  label.style.marginTop='1.6em';
+  m.append(tr('I completed an SEO course at Orange Digital Center.','J’ai suivi une formation en référencement naturel (SEO) à Orange Digital Center.'));
+ }
+ all('#years button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 events.forEach(([n],i)=>add($('#years'),'button','',n).onclick=()=>timeline(i));
 let github=[5,9,13,'2026-12-31'];
 function gitText(){const [repos,push,count,date]=github;$('#gitInfo').textContent='GitHub ↗   ·   '+repos+tr(' public repositories',' dépôts publics')+'   ·   '+push+tr(' pushes in ',' envois sur ')+count+tr(' recent public events',' événements publics récents')+'   ·   '+date}

@@ -50,14 +50,41 @@ function hit(e){
  const uv=ray.intersectObject(ball,false)[0]?.uv;
  return uv?tiles[Math.min(5,Math.floor((1-uv.y)*6))*8+Math.min(7,Math.floor(uv.x*8))]:undefined;
 }
+let grip=null,turned=false,manual=false,baseProgress=0;
+const axis=new T.Vector3(),turn=new T.Quaternion();
+space.style.userSelect='none';
+space.addEventListener('pointerdown',e=>{
+ turned=false;
+ if(e.button!==0||!e.isPrimary||e.pointerType==='touch'||progress>.65||e.target.closest('a,button')||hit(e)==null)return;
+ grip={id:e.pointerId,x:e.clientX,y:e.clientY};
+ space.setPointerCapture(e.pointerId);
+ ring.classList.add('hot');
+});
+space.addEventListener('pointermove',e=>{
+ if(!grip||e.pointerId!==grip.id)return;
+ const px=e.clientX-grip.x,py=e.clientY-grip.y,len=Math.hypot(px,py);
+ if(!len||(!turned&&len<5))return;
+ turned=manual=true;baseProgress=progress;
+ const radius=Math.max(60,Math.min(space.clientWidth*.37,space.clientHeight*.28)*ball.scale.x);
+ turn.setFromAxisAngle(axis.set(py,px,0).normalize(),len/radius);
+ ball.quaternion.premultiply(turn).normalize();
+ grip.x=e.clientX;grip.y=e.clientY;
+ document.getElementById('hoverName').textContent='';
+});
+function release(e){
+ if(!grip||grip.id!==e.pointerId)return;
+ grip=null;ring.classList.remove('hot');
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])space.addEventListener(type,release);
 space.addEventListener('click',e=>{
+ if(turned){turned=false;return}
  if(e.target.closest('a,button')||progress>.65)return;
  const id=hit(e);
  if(id===-1)location.hash='about';
  else if(id!=null){drag=false;rail.children[[0,3,1,2,4,5].indexOf(id)].click()}
 });
 space.addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse')return;
+ if(grip||e.pointerType!=='mouse')return;
  const id=progress<.6&&!e.target.closest('a,button')?hit(e):null;
  const label=document.getElementById('hoverName');
  if(label)label.textContent=id==null?'':(id<0?'Adil Aameur':projects[id].name)+' ↗';
@@ -72,8 +99,11 @@ scene.add(ball,new T.AmbientLight(0xffffff,1.05));
  addEventListener('resize',size);size();
  draw=t=>{
  let z=clamp((progress-.12)/.69);ball.scale.setScalar(Math.min(1.02,camera.aspect*1.32)*(1+3.84*z*z));
- ball.rotation.set(.09+dy*.36+Math.sin(t*.55)*.07,t*.16+dx*.45+progress*1.8,dx*.09);
- ball.position.set(dx*.15,-dy*.1,0);dust.rotation.y=t*.024+dx*.06;dust.rotation.x=dy*.06;
+ if(manual){
+  ball.rotateOnWorldAxis(axis.set(0,1,0),(progress-baseProgress)*1.8);
+  baseProgress=progress;
+ }else if(!grip)ball.rotation.set(.09+dy*.36+Math.sin(t*.55)*.07,t*.16+dx*.45+progress*1.8,dx*.09);
+ if(!manual&&!grip)ball.position.set(dx*.15,-dy*.1,0);dust.rotation.y=t*.024+dx*.06;dust.rotation.x=dy*.06;
  renderer.render(scene,camera)}
 }catch(e){globe.classList.add('fallback')}
 })();

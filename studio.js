@@ -63,7 +63,7 @@ let github=[5,9,13,'2026-12-31'];
 function gitText(){const [repos,push,count,date]=github;$('#gitInfo').textContent='GitHub ↗   ·   '+repos+tr(' public repositories',' dépôts publics')+'   ·   '+push+tr(' pushes in ',' envois sur ')+count+tr(' recent public events',' événements publics récents')+'   ·   '+date}
 const api='https://api.github.com/users/adilaameur451-source';
 new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();Promise.all(['','/events/public?per_page=100'].map(async path=>{let r=await fetch(api+path,{credentials:'omit'});if(!r.ok)throw Error();return r.json()})).then(([u,ev])=>{github=[u.public_repos,ev.filter(x=>x.type==='PushEvent').length,ev.length,new Date().toISOString().slice(0,10)];gitText()}).catch(gitText)}).observe($('#gitInfo'));
-function localise(){$("#scrolltip").textContent=tr("↓ Scroll  /  Tap a project","↓ Défiler  /  Ouvrir un projet");choose(active);timeline(year);theme();gitText();$('#ask').textContent=tr('Ask Adil','Questions');$('#skills small').textContent=tr('02 / STACK','02 / OUTILS')}
+function localise(){$("#scrolltip").textContent=tr("Drag to rotate · Click to open","Glisser pour tourner · Cliquer pour ouvrir");choose(active);timeline(year);theme();gitText();$('#ask').textContent=tr('Ask Adil','Questions');$('#skills small').textContent=tr('02 / STACK','02 / OUTILS')}
 $('#lang').addEventListener('click',localise);localise();
 const panel=$('#panel'),input=panel.querySelector('input'),answer=$('#answer'),choices=$('#choices');
 let terminal=false;

@@ -33,7 +33,9 @@ const desc=['Boutique Shopify de pochettes et mallettes à verrou biométrique. 
 for(let i of [0,3,1,2,4,5]){
 let p=projects[i],b=document.createElement('button'),photo=x=>'<img draggable="false" loading="lazy" src="'+projectImage(p,x)+'" alt="'+p.name+'">';
 b.innerHTML=photo(p.images[0])+p.name+' ↗';rail.append(b);b.onclick=()=>{if(drag)return;
-$('dialog div').innerHTML='<h3>'+p.name+'</h3><p>'+tr(p.description,desc[i])+'</p><small>'+p.tech.slice(0,4).join(' · ')+'</small>'+(p.site?'<a target="_blank" href="'+p.site+'">'+tr('Visit website','Voir le site')+' ↗</a>':'<br>')+p.images.map(photo).join('');dialog.showModal();dialog.scrollTop=0}}
+$('dialog div').innerHTML='<h3>'+p.name+'</h3><p>'+tr(p.description,desc[i])+'</p><small>'+p.tech.slice(0,4).join(' · ')+'</small>'+(p.site?'<a target="_blank" href="'+p.site+'">'+tr('Visit website','Voir le site')+' ↗</a>':'<br>')+p.images.map(photo).join('');projectControls(b);
+if(!dialog.open)dialog.showModal();
+dialog.scrollTop=0}}
 $('#close').onclick=()=>dialog.close();
 rail.onpointerdown=e=>{drag=false;if(e.pointerType==='mouse'){down=e.clientX;offset=rail.scrollLeft}};
 rail.onpointermove=e=>{if(down!=null&&e.buttons&&Math.abs(e.clientX-down)>5){drag=true;rail.setPointerCapture(e.pointerId);rail.scrollLeft=offset+down-e.clientX}};
@@ -42,3 +44,28 @@ for(let d of [-1,1])$(d<0?'.prev':'.next').onclick=()=>rail.scrollBy({left:d*(ra
 
 
 $('#featured').onclick=e=>{e.preventDefault();drag=false;rail.firstElementChild.click()}
+
+const projectBar=document.createElement('section');
+projectBar.id='projectBar';
+projectBar.innerHTML='<button>←</button><output aria-live="polite"></output><button>→</button>';
+dialog.prepend(projectBar);
+let selected=0;
+function projectControls(item){
+ selected=[...rail.children].indexOf(item);
+ const [back,next]=projectBar.querySelectorAll('button');
+ back.setAttribute('aria-label',tr('Previous project','Projet précédent'));
+ next.setAttribute('aria-label',tr('Next project','Projet suivant'));
+ projectBar.querySelector('output').textContent=String(selected+1).padStart(2,'0')+' / '+String(rail.children.length).padStart(2,'0');
+}
+function stepProject(delta){
+ drag=false;
+ rail.children[(selected+delta+rail.children.length)%rail.children.length].click();
+}
+projectBar.firstChild.onclick=()=>stepProject(-1);
+projectBar.lastChild.onclick=()=>stepProject(1);
+dialog.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  e.preventDefault();stepProject(e.key==='ArrowRight'?1:-1);
+ }
+});

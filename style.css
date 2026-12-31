@@ -35,3 +35,10 @@ h1{font-weight:400;letter-spacing:.01em;word-spacing:.06em;transform:translateX(
 @media(max-width:740px){#stack button{padding:7vw;display:flex;flex-direction:column;justify-content:flex-start}#stack strong{font-size:9vw;max-width:100%;margin:2vh 0}#stack span{max-width:100%;font-size:14px}#stack img{top:auto;bottom:6%;width:88%;right:6%;height:51%}#work h2,#cert h2,#about h2,footer h2{font-size:11vw}}
 @media(prefers-reduced-motion:reduce){#stack button{position:relative;top:auto}#film{height:100svh}}
 
+dialog[open]{padding-top:0}
+#projectBar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;height:74px;background:#eeeae2;border-bottom:1px solid #16112233;font:500 14px Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+#projectBar button,dialog #close{border:1px solid #16112266;width:42px;height:42px;border-radius:50%;font-size:21px;background:transparent}
+dialog #close{position:sticky;top:16px;z-index:4;margin-top:-58px;float:right}
+#projectBar button:hover,dialog #close:hover{background:#161122;color:white}
+dialog h3{font-size:clamp(24px,4vw,46px);margin:26px 0 15px;letter-spacing:-.04em}
+@media(prefers-reduced-motion:no-preference){dialog[open] div img{animation:enterShot .3s ease-out}@keyframes enterShot{from{opacity:0;transform:translateY(9px)}}}

@@ -24,7 +24,7 @@ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){seen=true;o.disconnect()
 function render(){
 document.documentElement.lang=fr?'fr':'en';$('#lang').textContent=fr?'◎ EN':'◎ FR';
 document.querySelectorAll('[data-i]').forEach(e=>e.textContent=e.dataset.i.split('|')[+fr]);
-nav.innerHTML=['top','about','work','cert','contact'].map((x,i)=>'<a href="#'+x+'">'+tr(['Home','About','Projects','Certificates','Contact'],['Accueil','Profil','Projets','Certificats','Contact'])[i]+'</a>').join('');
+nav.innerHTML=['top','about','skills','work','cert','contact'].map((x,i)=>'<a href="#'+x+'">'+tr(['Home','About','Skills','Projects','Certificates','Contact'],['Accueil','Profil','Compétences','Projets','Certificats','Contact'])[i]+'</a>').join('');
 $('#awards').innerHTML=certs.map((x,i)=>'<a target="_blank" href="credential-'+i+'.pdf"><img loading="lazy" alt="" src="credential-'+i+'.webp"><div>'+x+'<small>'+(i<3?'Simplilearn SkillUp':'Orange Digital Center')+'</small></div><span>PDF ↗</span></a>').join('');stats(+seen)}
 $('#lang').onclick=()=>{fr=!fr;render()};render();
 nav.onclick=$('#menu').onclick=()=>{nav.hidden=!nav.hidden;$('#menu').textContent=nav.hidden?'☰':'×';scrollFilm()};
@@ -33,7 +33,7 @@ const desc=['Boutique Shopify de pochettes et mallettes à verrou biométrique. 
 for(let i of [0,3,1,2,4,5]){
 let p=projects[i],b=document.createElement('button'),photo=x=>'<img draggable="false" loading="lazy" src="'+projectImage(p,x)+'" alt="'+p.name+'">';
 b.innerHTML=photo(p.images[0])+p.name+' ↗';rail.append(b);b.onclick=()=>{if(drag)return;
-$('dialog div').innerHTML='<h3>'+p.name+'</h3><p>'+tr(p.description,desc[i])+'</p><small>'+p.tech.slice(0,4).join(' · ')+'</small>'+(p.site?'<a target="_blank" href="'+p.site+'">'+tr('Visit website','Voir le site')+' ↗</a>':'<br>')+p.images.map(photo).join('');projectControls(b);
+$('dialog div').innerHTML='<h3>'+p.name+'</h3><p>'+tr(p.description,desc[i])+'</p><small>'+p.tech.slice(0,4).join(' · ')+'</small>'+(p.site?'<a target="_blank" href="'+p.site+'">'+tr('Visit website','Voir le site')+' ↗</a>':'<br>')+p.images.map(photo).join('');projectControls(b);window.showCase?.(i);
 if(!dialog.open)dialog.showModal();
 dialog.scrollTop=0}}
 $('#close').onclick=()=>dialog.close();

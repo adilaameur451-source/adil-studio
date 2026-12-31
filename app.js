@@ -7,7 +7,7 @@ let data;try{data=ctx.getImageData(0,0,w,h)}catch{return}
 let a=data.data;
 for(let y=0;y<h;y++)for(let dir of [1,-1]){
 for(let x=dir==1?0:w-1;x>=0&&x<w;x+=dir){
-let i=(y*w+x)*4,b=Math.max(a[i],a[i+1],a[i+2]);if(b>19)break;a[i+3]=Math.min(255,Math.max(0,(b-5)*18))
+let i=(y*w+x)*4,b=Math.max(a[i],a[i+1],a[i+2]);if(b>24 || (y>h*.72 && Math.abs(x-w/2)<Math.min(435,210+(y-h*.72)*1.55)))break;a[i+3]=Math.min(255,Math.max(0,(b-5)*18))
 }}
 ctx.putImageData(data,0,0)
 }
@@ -43,3 +43,4 @@ rail.onpointerdown=e=>{drag=false;if(e.pointerType==='mouse'){down=e.clientX;off
 rail.onpointermove=e=>{if(down!=null&&e.buttons&&Math.abs(e.clientX-down)>5){drag=true;rail.setPointerCapture(e.pointerId);rail.scrollLeft=offset+down-e.clientX}};
 window.onpointerup=()=>{down=null;setTimeout(()=>drag=false,80)};
 for(let d of [-1,1])$(d<0?'.prev':'.next').onclick=()=>rail.scrollBy({left:d*(rail.children[1].offsetLeft-rail.children[0].offsetLeft),behavior:reduced?'instant':'smooth'})
+

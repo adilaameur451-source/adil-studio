@@ -42,3 +42,8 @@ dialog #close{position:sticky;top:16px;z-index:4;margin-top:-58px;float:right}
 #projectBar button:hover,dialog #close:hover{background:#161122;color:white}
 dialog h3{font-size:clamp(24px,4vw,46px);margin:26px 0 15px;letter-spacing:-.04em}
 @media(prefers-reduced-motion:no-preference){dialog[open] div img{animation:enterShot .3s ease-out}@keyframes enterShot{from{opacity:0;transform:translateY(9px)}}}
+#about .lead{font-size:clamp(23px,2.55vw,44px);letter-spacing:-.035em;line-height:1.26;max-width:38em}
+#about .story{display:grid;grid-template-columns:1fr 1fr;gap:5vw;margin:2em 0}
+#about .story p{margin:0;color:#dad8df;font:400 clamp(17px,1.35vw,24px)/1.6 Inter,Arial,sans-serif}
+#about a{margin:0 8px 10px 0}#about a[href^=mailto]{background:#eeeae2;color:#161122}
+@media(max-width:760px){#about .story{grid-template-columns:1fr;gap:20px}#about a{padding:12px 14px;font-size:14px}}

@@ -51,12 +51,14 @@ function hit(e){
  return uv?tiles[Math.min(5,Math.floor((1-uv.y)*6))*8+Math.min(7,Math.floor(uv.x*8))]:undefined;
 }
 let grip=null,turned=false,manual=false,baseProgress=0;
+let pitchSpeed=0,yawSpeed=0,drift=.16,previousFrame=0;
 const axis=new T.Vector3(),turn=new T.Quaternion();
 space.style.userSelect='none';
 space.addEventListener('pointerdown',e=>{
  turned=false;
  if(e.button!==0||!e.isPrimary||e.pointerType==='touch'||progress>.65||e.target.closest('a,button')||hit(e)==null)return;
- grip={id:e.pointerId,x:e.clientX,y:e.clientY};
+ grip={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now()};
+ pitchSpeed=yawSpeed=0;
  space.setPointerCapture(e.pointerId);
  ring.classList.add('hot');
 });
@@ -68,11 +70,18 @@ space.addEventListener('pointermove',e=>{
  const radius=Math.max(60,Math.min(space.clientWidth*.37,space.clientHeight*.28)*ball.scale.x);
  turn.setFromAxisAngle(axis.set(py,px,0).normalize(),len/radius);
  ball.quaternion.premultiply(turn).normalize();
- grip.x=e.clientX;grip.y=e.clientY;
+ const now=performance.now(),dt=Math.max(.008,(now-grip.time)/1000);
+ const weight=1-Math.exp(-dt/.045),gain=Math.min(1/(radius*dt),3.2/len);
+ pitchSpeed+=(py*gain-pitchSpeed)*weight;
+ yawSpeed+=(px*gain-yawSpeed)*weight;
+ grip.x=e.clientX;grip.y=e.clientY;grip.time=now;
  document.getElementById('hoverName').textContent='';
 });
 function release(e){
  if(!grip||grip.id!==e.pointerId)return;
+ const decay=Math.exp(-Math.max(0,performance.now()-grip.time-36)/65);
+ pitchSpeed*=decay;yawSpeed*=decay;
+ if(Math.abs(yawSpeed)>.08)drift=Math.sign(yawSpeed)*.16;
  grip=null;ring.classList.remove('hot');
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture'])space.addEventListener(type,release);
@@ -98,8 +107,17 @@ scene.add(ball,new T.AmbientLight(0xffffff,1.05));
  function size(){let width=space.clientWidth,height=space.clientHeight;renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}
  addEventListener('resize',size);size();
  draw=t=>{
+ const dt=Math.min(.08,Math.max(0,t-previousFrame));previousFrame=t;
  let z=clamp((progress-.12)/.69);ball.scale.setScalar(Math.min(1.02,camera.aspect*1.32)*(1+3.84*z*z));
  if(manual){
+  if(!grip&&!reduced){
+   // Exponential easing keeps the current orientation and is independent of frame rate.
+   const ease=1-Math.exp(-dt/.34);
+   pitchSpeed*=1-ease;
+   yawSpeed+=(drift-yawSpeed)*ease;
+   ball.rotateOnWorldAxis(axis.set(1,0,0),pitchSpeed*dt);
+   ball.rotateOnWorldAxis(axis.set(0,1,0),yawSpeed*dt);
+  }
   ball.rotateOnWorldAxis(axis.set(0,1,0),(progress-baseProgress)*1.8);
   baseProgress=progress;
  }else if(!grip)ball.rotation.set(.09+dy*.36+Math.sin(t*.55)*.07,t*.16+dx*.45+progress*1.8,dx*.09);

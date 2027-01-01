@@ -31,8 +31,8 @@ requestAnimationFrame(tick);
 try{
  const T=THREE,renderer=new T.WebGLRenderer({alpha:true,antialias:true}),scene=new T.Scene(),camera=new T.PerspectiveCamera(40,1,.1,20);
  globe.append(renderer.domElement);camera.position.z=5;
- const tiles=[-1, 2, 4, 1, 4, 1, 3, 0, 3, 0, 3, 0, 1, -1, 1, 0, 1, -1, 0, -1, 2, 4, 1, 4, 1, 0, -1, 3, 0, 3, 0, 2, 0, 2, -1, 2, 0, 2, -1, 2, -1, 2, 4, 1, 4, 1, 3, 0];
- const map=new T.TextureLoader().load('globe.webp',()=>{globe.classList.add('ready')},undefined,()=>globe.classList.add('fallback'));
+ const tiles=[-1,2,5,1,5,1,4,0,4,0,4,0,3,-1,3,0,3,-1,0,-1,2,5,1,5,1,0,-1,4,0,4,0,3,0,3,-1,3,0,2,-1,2,-1,2,5,1,5,1,4,0];
+ const map=new T.TextureLoader().load('globe.webp?v=21',()=>{globe.classList.add('ready')},undefined,()=>globe.classList.add('fallback'));
  map.colorSpace=T.SRGBColorSpace;map.anisotropy=2;
  let geo=new T.SphereGeometry(1,80,48),mat=new T.MeshStandardMaterial({map,metalness:.12,roughness:.34}),ball=new T.Mesh(geo,mat);
  const ray=new T.Raycaster();
@@ -82,7 +82,7 @@ space.addEventListener('click',e=>{
  if(e.target.closest('a,button')||progress>.65)return;
  const id=hit(e);
  if(id===-1)location.hash='about';
- else if(id!=null){drag=false;rail.children[[0,2,1,3,4].indexOf(id)].click()}
+ else if(id!=null){drag=false;rail.children[[0,2,1,3,4,5].indexOf(id)].click()}
 });
 space.addEventListener('pointermove',e=>{
  if(grip||e.pointerType!=='mouse')return;
@@ -119,10 +119,10 @@ scene.add(ball,new T.AmbientLight(0xffffff,1.05));
 })();
 const stack=document.createElement('section');
 stack.id='stack';$('#work').before(stack);
-[0,2,1,3,4].forEach((id,i)=>{
+[0,2,1,3,4,5].forEach((id,i)=>{
  const p=projects[id],card=document.createElement('button');
  card.style.setProperty('--n',i);
- card.innerHTML='<span>0'+(i+1)+' / 05　↗</span><strong>'+p.name+'</strong><span>'+p.tech.slice(0,3).join(' · ')+'</span><img alt="" loading="lazy" src="'+projectImage(p,p.images[0])+'">';
+ card.innerHTML='<span>0'+(i+1)+' / 06　↗</span><strong>'+p.name+'</strong><span>'+p.tech.slice(0,3).join(' · ')+'</span><img alt="" loading="lazy" src="'+projectImage(p,p.images[0])+'">';
  card.onclick=()=>{drag=false;rail.children[i].click()};stack.append(card)
 });
 if(!reduced){

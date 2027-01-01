@@ -2,13 +2,14 @@
 const doc=document.documentElement,body=document.body,all=s=>[...document.querySelectorAll(s)];
 const add=(parent,tag,cls,text='')=>{let el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el};
 add($('#space'),'span','').id='hoverName';
-const palettes=['#264a70','#925638','#14574e','#a75432','#343785'];
+const palettes=['#264a70','#925638','#14574e','#a75432','#343785','#104c48'];
 const cases=[
 ['How can a shopper understand a fingerprint lock before choosing a bag?','Comment expliquer la serrure biométrique avant le choix du sac ?','I put the lock demo first, then paired the colour picker with product photos and a slide-out cart.','J’ai placé la démonstration avant les modèles, puis associé le choix de couleur aux photos et au panier latéral.'],
 ['How do you keep a growing recipe library easy to explore?','Comment faciliter la recherche parmi les recettes ?','I organised the recipes into categories and gave readers a way to save favourites and share their own dishes.','J’ai organisé les recettes par catégorie et ajouté les favoris et le partage de recettes.'],
 ['Which details does a customer need before ordering on a phone?','Quelles informations faut-il avant de commander sur mobile ?','I grouped ingredients and answers to common questions near the quantity and order controls.','J’ai rapproché les ingrédients et les questions fréquentes du sélecteur de quantité et de la commande.'],
 ['How can diners get from a menu to delivery quickly?','Comment passer rapidement du menu à la livraison ?','I grouped dishes by category, kept prices visible and linked the menu to Glovo.','J’ai regroupé les plats par catégorie, affiché les prix et relié le menu à Glovo.'],
 ['How do applicants compare courses and picture campus life?','Comment choisir une formation et découvrir la vie sur le campus ?','I paired programme information with student testimonials in a single portal.','J’ai réuni les formations et les témoignages des étudiants sur un même portail.']
+,['How can a video show changes in speed?','Comment visualiser les variations de vitesse dans une vidéo ?','MediaPipe tracks joints frame by frame. A chart shows how estimated speed changes during the movement.','MediaPipe repère les articulations image par image. Un graphique montre comment la vitesse estimée évolue pendant le mouvement.']
 ];
 window.showCase=id=>{
  const box=dialog.querySelector('div'),shots=[...box.querySelectorAll('img')],c=cases[id],wrap=document.createElement('section');
@@ -17,7 +18,7 @@ window.showCase=id=>{
  for(const [i,cls] of ['laptop','mobile'].entries()){
   const screen=add(rig,'section',cls),img=shots[i?shots.length-1:0].cloneNode();img.loading='eager';screen.append(img);
  }
- const note=add(wrap,'section','note');add(note,'small','',tr('BEHIND THE PROJECT','LES COULISSES'));add(note,'h4','',c[+fr]);add(note,'p','',c[2+Number(fr)]);
+ const note=add(wrap,'section','note');add(note,'small','',id===5?tr('ACADEMIC PROJECT · 2025','PROJET ACADÉMIQUE · 2025'):tr('BEHIND THE PROJECT','LES COULISSES'));add(note,'h4','',c[+fr]);add(note,'p','',c[2+Number(fr)]);
  box.querySelector('h3').after(wrap);
  rig.onpointermove=e=>{if(!reduced){let r=rig.getBoundingClientRect();rig.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*26+'deg')}};
  rig.onpointerleave=()=>rig.style.removeProperty('--ry');
@@ -94,7 +95,7 @@ const extra=[
  'recipehub cuisine recipe recette community cooking',
  'pharmadev parapharmacie soins pharmacy youcan',
  'palmier restaurant glovo menu snack',
- 'ista campus institute formations portail'
+ 'ista campus institute formations portail','sportsense pose tracking analyse vidéo'
 ];
 function features(text){
  const v=new Map();
@@ -224,6 +225,6 @@ if(!reduced){
  }
 }
 const cards=all('#stack button');
-const tint=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)stack.style.backgroundColor=palettes[[0,2,1,3,4][cards.indexOf(e.target)]]}),{rootMargin:'-40% 0px -45% 0px'});
+const tint=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)stack.style.backgroundColor=palettes[[0,2,1,3,4,5][cards.indexOf(e.target)]]}),{rootMargin:'-40% 0px -45% 0px'});
 cards.forEach(card=>tint.observe(card));
 })();

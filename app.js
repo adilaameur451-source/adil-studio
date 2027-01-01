@@ -32,9 +32,9 @@ $('#awards').innerHTML=certs.map((x,i)=>'<a target="_blank" href="credential-'+i
 $('#lang').onclick=()=>{fr=!fr;render()};render();
 nav.onclick=$('#menu').onclick=()=>{nav.hidden=!nav.hidden;$('#menu').textContent=nav.hidden?'☰':'×';scrollFilm()};
 onkeydown=e=>{if(e.key==='Escape'&&!nav.hidden)$('#menu').click()};
-const desc=['Boutique Shopify de pochettes et mallettes à verrou biométrique. Une démonstration du capteur précède le choix du modèle et de sa couleur.','Bibliothèque collaborative pour découvrir des recettes, enregistrer ses favoris et partager ses créations.','Boutique YouCan adaptée au mobile, avec ingrédients, questions fréquentes et commande directe.','Menu numérique pour un snack à Casablanca avec catégories, tarifs et commande via Glovo.','Portail de l’ISTA Roches Noires présentant les formations et la vie sur le campus.'];
+const desc=['Boutique Shopify de pochettes et mallettes à verrou biométrique. Une démonstration du capteur précède le choix du modèle et de sa couleur.','Bibliothèque collaborative pour découvrir des recettes, enregistrer ses favoris et partager ses créations.','Boutique YouCan adaptée au mobile, avec ingrédients, questions fréquentes et commande directe.','Menu numérique pour un snack à Casablanca avec catégories, tarifs et commande via Glovo.','Portail de l’ISTA Roches Noires présentant les formations et la vie sur le campus.','Projet académique · 2025. Cet outil analyse les mouvements dans une vidéo sportive et estime la vitesse à partir d’une taille de référence et de la fréquence des images.'];
 
-for(let i of [0,2,1,3,4]){
+for(let i of [0,2,1,3,4,5]){
 let p=projects[i],b=document.createElement('button'),photo=x=>'<img draggable="false" loading="lazy" src="'+projectImage(p,x)+'" alt="'+p.name+'">';
 b.innerHTML=photo(p.images[0])+p.name+' ↗';rail.append(b);b.onclick=()=>{if(drag)return;
 $('dialog div').innerHTML='<h3>'+p.name+'</h3><p>'+tr(p.description,desc[i])+'</p><small>'+p.tech.slice(0,4).join(' · ')+'</small>'+(p.site?'<a target="_blank" href="'+p.site+'">'+tr('Visit website','Voir le site')+' ↗</a>':'<br>')+p.images.map(photo).join('');projectControls(b);window.showCase?.(i);

@@ -43,7 +43,7 @@ skills.forEach(([name],i)=>{
 });
 const events=[
 ['2025','I started studying Digital Development at ISTA Roches Noires in Casablanca. I learned how to structure a page with HTML, style it with CSS and add interactions with JavaScript.','J’ai commencé ma formation en développement digital à l’ISTA Roches Noires à Casablanca. J’y ai appris à structurer une page en HTML, à la mettre en forme avec CSS et à la rendre interactive en JavaScript.'],
-['2026','I built two online stores as a freelancer, Marbell on Shopify and Pharmadev on YouCan.','J’ai réalisé deux boutiques en freelance, Marbell sur Shopify et Pharmadev sur YouCan.']];
+['2026','My freelance projects included RecipeHub, Salma Howari Shop, Marbell (Shopify) and Pharmadev (YouCan).','En freelance, j’ai travaillé sur RecipeHub, Salma Howari Shop, Marbell (Shopify) et Pharmadev (YouCan).']];
 function timeline(i){
  year=i;
  const m=$('#milestone');
@@ -128,16 +128,23 @@ function chat(q){
  q=q.trim();if(!q)return;
  bubble(q,true);
  const x=normal(q),old=fr;
- const dar=/[ء-ي]|\b(chno|ach|wach|fin|kifach|chnu|chkoun|salam|dyal|kaydir|3la|chkon|kidayr|ch7al)\b/i.test(q);
+ const dar=/[ء-ي]|\b(baghi|me3ah|m3ah|ntewasl|chno|ach|wach|fin|kifach|chnu|chkoun|salam|dyal|kaydir|3la|chkon|kidayr|ch7al)\b/i.test(q);
  try{
  if(/\b(qui|quels?|quelles?|comment|est|projets|competences|bonjour|etudes|parle|ses|fait|contacter|travaille)\b/.test(x))fr=true;
  else if(/\b(who|what|where|how|does|his|projects|skills|is|hello|study)\b/.test(x))fr=false;
  const say=(en,f,d)=>bubble(dar?d:tr(en,f));
  if(/اسمه|اسمو|سميتو|سميتك|smiyto|smito|full name|nom complet|his name/.test(x+' '+q))return bubble('Adil Aameur · عادل اعمر');
  const key=x+' '+q;
- if(/sportsense|sport sense|\bage\b|old\b|prix|price|salary|ثمن|عمره|ch7al/.test(key))return say("I don’t have confirmed information on that. You can ask Adil at adilaameur451@gmail.com.","Je n’ai pas d’information confirmée à ce sujet. Écris à Adil à adilaameur451@gmail.com.","ما عنديش معلومة مؤكدة. سول عادل فـ adilaameur451@gmail.com");
- if(/contact|mail|joindre|reach|linkedin|twasl|ntasl|تواصل|إيميل|ايميل/.test(key))return bubble(topics[1][3]());
- if(/freelanc|clients?|فريلانس/.test(key))return say('Adil built two online stores as a freelancer, Marbell and Pharmadev.','Adil a réalisé deux boutiques en ligne en freelance, Marbell et Pharmadev.','عادل صايب جوج متاجر أونلاين فالفريلانس، Marbell وPharmadev.');
+ if(/\bage\b|old\b|prix|price|salary|ثمن|عمره|ch7al/.test(key))return say("I don’t have confirmed information on that. You can ask Adil at adilaameur451@gmail.com.","Je n’ai pas d’information confirmée à ce sujet. Écris à Adil à adilaameur451@gmail.com.","ما عنديش معلومة مؤكدة. سول عادل فـ adilaameur451@gmail.com");
+ if(/linkedin|twasl|ntasl|تواصل|إيميل|ايميل/.test(key))return bubble(topics[1][3]());
+ if(/nte?was[as]?l|twasl|tawasol|kh?d[eia]?m (m3|me3|ma3)|تواصل|خدم مع|خدمو مع|hire|work (with|together)|collab|travailler avec|devis|recrut|contact|mail|joindre|reach/.test(key)){
+  say('Want to work with Adil? Email him with a short description of your project.','Envie de travailler avec Adil ? Écris-lui en décrivant brièvement ton projet.','إلا كنتي باغي تخدم مع عادل، تواصل معاه فهاد الإيميل وشرح ليه شوية على المشروع ديالك.');
+  const mail='adilaameur451@gmail.com';
+  const link=add(answer.lastElementChild,'a','',mail);link.href='mailto:'+mail;link.dir='ltr';link.style.cssText='display:block;text-decoration:underline;margin-top:6px;color:inherit';
+  answer.scrollTop=answer.scrollHeight;return
+ }
+ if(/freelanc|free lanc|clients?|فريلانس|فري لانس/.test(key))return say('Adil’s freelance projects include RecipeHub, Salma Howari Shop, Marbell and Pharmadev.','Adil a travaillé en freelance sur RecipeHub, Salma Howari Shop, Marbell et Pharmadev.','ها هما المواقع اللي خدم عليهم عادل فالفريلانس، RecipeHub، Salma Howari Shop، Marbell وPharmadev.');
+ if(/sportsense|sportsnet|sport sense/.test(key))return say('SportSense AI is a 2025 academic project about measuring movement in video.','SportSense AI est un projet académique de 2025 sur la mesure du mouvement en vidéo.','SportSense AI مشروع دراسي ديال 2025 لقياس الحركة فالفيديو.');
  if(/seo|orange/.test(key))return say('Adil took an SEO course at Orange Digital Center.','Adil a suivi une formation en SEO à Orange Digital Center.','عادل دار تكوين فـ SEO فـ Orange Digital Center.');
  if(/stud|school|education|etude|formation|9ra|قرا|دراسة|تكوين/.test(key))return say('Adil studies full-stack web development at ISTA Roches Noires in Casablanca.','Adil étudie le développement web full stack à l’ISTA Roches Noires à Casablanca.','عادل كيقرا تطوير الويب فول ستاك فـ ISTA Roches Noires فكازا.');
  if(/\bcv\b|resume/.test(x))return say('Download the CV in the About section.','Le CV est téléchargeable dans la section de présentation.','تقدر تحمّل السيرة الذاتية من قسم التعريف.');

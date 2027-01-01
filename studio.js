@@ -130,8 +130,8 @@ function chat(q){
  const x=normal(q),old=fr;
  const dar=/[ء-ي]|\b(baghi|me3ah|m3ah|ntewasl|chno|ach|wach|fin|kifach|chnu|chkoun|salam|dyal|kaydir|3la|chkon|kidayr|ch7al)\b/i.test(q);
  try{
- if(/\b(qui|quels?|quelles?|comment|est|projets|competences|bonjour|etudes|parle|ses|fait|contacter|travaille)\b/.test(x))fr=true;
- else if(/\b(who|what|where|how|does|his|projects|skills|is|hello|study)\b/.test(x))fr=false;
+ if(/\b(qui|quels?|quelles?|comment|est|projets|competences|bonjour|etudes|parle|ses|fait|contacter|travaille|travailler|avec|je|devis|joindre)\b/.test(x))fr=true;
+ else if(/\b(who|what|where|how|does|his|projects|skills|is|hello|study|hire|work|want)\b/.test(x))fr=false;
  const say=(en,f,d)=>bubble(dar?d:tr(en,f));
  if(/اسمه|اسمو|سميتو|سميتك|smiyto|smito|full name|nom complet|his name/.test(x+' '+q))return bubble('Adil Aameur · عادل اعمر');
  const key=x+' '+q;

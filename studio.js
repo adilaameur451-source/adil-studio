@@ -2,12 +2,11 @@
 const doc=document.documentElement,body=document.body,all=s=>[...document.querySelectorAll(s)];
 const add=(parent,tag,cls,text='')=>{let el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el};
 add($('#space'),'span','').id='hoverName';
-const palettes=['#264a70','#925638','#14574e','#243772','#a75432','#343785'];
+const palettes=['#264a70','#925638','#14574e','#a75432','#343785'];
 const cases=[
 ['How can a shopper understand a fingerprint lock before choosing a bag?','Comment expliquer la serrure biométrique avant le choix du sac ?','I put the lock demo first, then paired the colour picker with product photos and a slide-out cart.','J’ai placé la démonstration avant les modèles, puis associé le choix de couleur aux photos et au panier latéral.'],
 ['How do you keep a growing recipe library easy to explore?','Comment faciliter la recherche parmi les recettes ?','I organised the recipes into categories and gave readers a way to save favourites and share their own dishes.','J’ai organisé les recettes par catégorie et ajouté les favoris et le partage de recettes.'],
 ['Which details does a customer need before ordering on a phone?','Quelles informations faut-il avant de commander sur mobile ?','I grouped ingredients and answers to common questions near the quantity and order controls.','J’ai rapproché les ingrédients et les questions fréquentes du sélecteur de quantité et de la commande.'],
-['How do you estimate speed from a sports video?','Comment estimer la vitesse dans une vidéo de sport ?','MediaPipe tracks body landmarks. A reference height and frame rate help translate their movement into a speed estimate.','MediaPipe repère les articulations. La taille de référence et la fréquence des images permettent d’estimer la vitesse.'],
 ['How can diners get from a menu to delivery quickly?','Comment passer rapidement du menu à la livraison ?','I grouped dishes by category, kept prices visible and linked the menu to Glovo.','J’ai regroupé les plats par catégorie, affiché les prix et relié le menu à Glovo.'],
 ['How do applicants compare courses and picture campus life?','Comment choisir une formation et découvrir la vie sur le campus ?','I paired programme information with student testimonials in a single portal.','J’ai réuni les formations et les témoignages des étudiants sur un même portail.']
 ];
@@ -43,7 +42,7 @@ skills.forEach(([name],i)=>{
  let b=add($('#skillList'),'button','',name),tag=add($('#solar'),'button','planet'),im=add(tag,'img','');im.src='marks/'+name.toLowerCase()+'.svg';im.alt=name;tag.title=name;tag.style.setProperty('--angle',i*60+'deg');b.onclick=tag.onclick=()=>choose(i)
 });
 const events=[
-['2025','I started studying Digital Development at ISTA Roches Noires in Casablanca and worked on SportSense AI.','J’ai commencé ma formation en développement digital à l’ISTA Roches Noires à Casablanca et travaillé sur SportSense AI.'],
+['2025','I started studying Digital Development at ISTA Roches Noires in Casablanca. I learned how to structure a page with HTML, style it with CSS and add interactions with JavaScript.','J’ai commencé ma formation en développement digital à l’ISTA Roches Noires à Casablanca. J’y ai appris à structurer une page en HTML, à la mettre en forme avec CSS et à la rendre interactive en JavaScript.'],
 ['2026','I built two online stores as a freelancer, Marbell on Shopify and Pharmadev on YouCan.','J’ai réalisé deux boutiques en freelance, Marbell sur Shopify et Pharmadev sur YouCan.']];
 function timeline(i){
  year=i;
@@ -63,7 +62,7 @@ let github=[5,9,13,'2026-12-31'];
 function gitText(){const [repos,push,count,date]=github;$('#gitInfo').textContent='GitHub ↗   ·   '+repos+tr(' public repositories',' dépôts publics')+'   ·   '+push+tr(' pushes in ',' envois sur ')+count+tr(' recent public events',' événements publics récents')+'   ·   '+date}
 const api='https://api.github.com/users/adilaameur451-source';
 new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();Promise.all(['','/events/public?per_page=100'].map(async path=>{let r=await fetch(api+path,{credentials:'omit'});if(!r.ok)throw Error();return r.json()})).then(([u,ev])=>{github=[u.public_repos,ev.filter(x=>x.type==='PushEvent').length,ev.length,new Date().toISOString().slice(0,10)];gitText()}).catch(gitText)}).observe($('#gitInfo'));
-function localise(){$("#scrolltip").textContent=tr("Drag to rotate · Click to open","Glisser pour tourner · Cliquer pour ouvrir");choose(active);timeline(year);theme();gitText();$('#ask').textContent=tr('Ask Adil','Questions');$('#skills small').textContent=tr('02 / STACK','02 / OUTILS')}
+function localise(){$("#scrolltip").textContent=tr("Drag to rotate · Click to open","Glisser pour tourner · Cliquer pour ouvrir");choose(active);timeline(year);theme();gitText();$('#ask').title=tr('Ask about Adil','Poser une question sur Adil');$('#skills small').textContent=tr('02 / STACK','02 / OUTILS')}
 $('#lang').addEventListener('click',localise);localise();
 const panel=$('#panel'),input=panel.querySelector('input'),answer=$('#answer'),choices=$('#choices');
 let terminal=false;
@@ -78,7 +77,7 @@ const topics=[
 ['certificates certifications badges certificats diplome','Certificates','Certificats',()=>certs.join(' · ')],
 ['work portfolio projects projets websites sites','Projects','Projets',()=>projects.map(p=>p.name).join(' · ')],
 ['languages langues speak parle','Languages','Langues',()=>tr('Arabic, French and English.','Arabe, français et anglais.')],
-['hobbies interests sport football passions loisirs','Interests','Passions',()=>$('.story p').textContent],
+['hobbies interests sport football passions loisirs','Interests','Passions',()=>tr('I don’t have confirmed details about Adil’s hobbies.','Je n’ai pas de détails confirmés sur les loisirs d’Adil.')],
 ...projects.map((p,i)=>[p.name+' '+p.folder,p.name,p.name,()=>p.name+' — '+tr(p.description,desc[i])])];
 // Local nearest-neighbour retrieval over bilingual topic examples.
 const extra=[
@@ -94,7 +93,6 @@ const extra=[
  'marbell shopify bags sac fingerprint serrure',
  'recipehub cuisine recipe recette community cooking',
  'pharmadev parapharmacie soins pharmacy youcan',
- 'sportsense speed mouvement mediapipe pose vision vitesse',
  'palmier restaurant glovo menu snack',
  'ista campus institute formations portail'
 ];
@@ -111,7 +109,7 @@ const idf=new Map();
 for(let [,v] of examples)for(let k of v.keys())idf.set(k,(idf.get(k)||0)+1);
 function length(v){let n=0;for(const [k,w] of v){let f=w*Math.log(1+examples.length/(idf.get(k)||1));v.set(k,f);n+=f*f}return Math.sqrt(n)||1}
 examples.forEach(e=>e.push(length(e[1])));
-function ask(q){
+function lookup(q){
  let input=features(q),norm=length(input),index=-1,best=.23;
  for(const [i,v,n] of examples){
   let score=0;for(const [k,w] of input)score+=w*(v.get(k)||0);
@@ -120,10 +118,42 @@ function ask(q){
   if(score>best){index=i;best=score}
  }
  if(!input.size&&/adil|who|qui/i.test(q))index=0;
- answer.textContent=index>=0?topics[index][3]():tr('Try asking about Adil’s projects, skills, studies or contact details.','Posez une question sur les projets, les compétences, la formation ou les coordonnées d’Adil.');
+ return index>=0?topics[index][3]():tr('I don’t have that information. Try asking about Adil’s projects, skills, studies or contact details.','Je n’ai pas cette information. Posez une question sur les projets, les compétences, la formation ou les coordonnées d’Adil.');
 }
+function bubble(text,mine=false){
+ const p=add(answer,'p',mine?'question':'reply',text);
+ p.dir='auto';answer.scrollTop=answer.scrollHeight
+}
+function chat(q){
+ q=q.trim();if(!q)return;
+ bubble(q,true);
+ const x=normal(q),old=fr;
+ const dar=/[ء-ي]|\b(chno|ach|wach|fin|kifach|chnu|chkoun|salam|dyal|kaydir|3la|chkon|kidayr|ch7al)\b/i.test(q);
+ try{
+ if(/\b(qui|quels?|quelles?|comment|est|projets|competences|bonjour|etudes|parle|ses|fait|contacter|travaille)\b/.test(x))fr=true;
+ else if(/\b(who|what|where|how|does|his|projects|skills|is|hello|study)\b/.test(x))fr=false;
+ const say=(en,f,d)=>bubble(dar?d:tr(en,f));
+ const key=x+' '+q;
+ if(/sportsense|sport sense|\bage\b|old\b|prix|price|salary|ثمن|عمره|ch7al/.test(key))return say("I don’t have confirmed information on that. You can ask Adil at adilaameur451@gmail.com.","Je n’ai pas d’information confirmée à ce sujet. Écris à Adil à adilaameur451@gmail.com.","ما عنديش معلومة مؤكدة. سول عادل فـ adilaameur451@gmail.com");
+ if(/contact|mail|joindre|reach|linkedin|twasl|ntasl|تواصل|إيميل|ايميل/.test(key))return bubble(topics[1][3]());
+ if(/freelanc|clients?|فريلانس/.test(key))return say('Adil built two online stores as a freelancer, Marbell and Pharmadev.','Adil a réalisé deux boutiques en ligne en freelance, Marbell et Pharmadev.','عادل صايب جوج متاجر أونلاين فالفريلانس، Marbell وPharmadev.');
+ if(/seo|orange/.test(key))return say('Adil took an SEO course at Orange Digital Center.','Adil a suivi une formation en SEO à Orange Digital Center.','عادل دار تكوين فـ SEO فـ Orange Digital Center.');
+ if(/stud|school|education|etude|formation|9ra|قرا|دراسة|تكوين/.test(key))return say('Adil studies full-stack web development at ISTA Roches Noires in Casablanca.','Adil étudie le développement web full stack à l’ISTA Roches Noires à Casablanca.','عادل كيقرا تطوير الويب فول ستاك فـ ISTA Roches Noires فكازا.');
+ if(/\bcv\b|resume/.test(x))return say('Download the CV in the About section.','Le CV est téléchargeable dans la section de présentation.','تقدر تحمّل السيرة الذاتية من قسم التعريف.');
+ if(dar){
+ for(const [re,i] of [[/مهارات|تقنيات|skill|stack|tech|khdem b|خدم ب/,2],[/شهاد|cert/,5],[/مشاريع|مواقع|proje|site/,6]])if(re.test(key))return bubble(topics[i][3]());
+ if(/فين|ساكن|fin|saken/.test(key))return bubble('عادل من الدار البيضاء، المغرب.');
+ if(/لغة|لغات|lang/.test(key))return bubble('العربية، الفرنسية والإنجليزية.');
+ if(/شكون|سلام|كيدير|chkon|chkoun|kaydir|salam/.test(key))return bubble('عادل عامر مطور ويب فول ستاك من كازا. كيصايب متاجر إلكترونية وواجهات تفاعلية.');
+ }
+ if(/^(hi|hello|bonjour|salut|hey)$|who is adil|qui est adil|what does adil do|que fait adil/.test(x))return say('Adil Aameur is a full-stack web developer in Casablanca who builds online stores and interactive websites.','Adil Aameur est développeur web full stack à Casablanca. Il crée des boutiques en ligne et des sites interactifs.');
+ if(dar&&!/marbell|pharmadev|palmier|recipehub/.test(x))return bubble('ما عنديش هاد المعلومة. سولني على المشاريع، المهارات أو التكوين ديال عادل.');
+ bubble(lookup(q))
+ }finally{fr=old}
+}
+
 function run(q){
- if(!terminal)return ask(q);q=normal(q);
+ if(!terminal)return chat(q);q=normal(q);
  if(Object.hasOwn(links,q)){panel.close();location.hash=links[q];return}
  if(q==='exit'){panel.close();return}
  if(q==='cv'){panel.close();$('#about a[download]').click();return}
@@ -131,8 +161,12 @@ function run(q){
  if(q==='adil'){panel.close();particles(true);return}
  answer.textContent='> '+q+'\n'+(q==='whoami'?'Adil Aameur · Full-stack developer · Casablanca':q==='theme'?mode:'help  whoami  home  about  skills  work  certs  contact  cv  theme  exit');
 }
-function openPanel(dev){terminal=dev;panel.classList.toggle('console',dev);panel.querySelector('h3').textContent=dev?'adil@studio:~$':tr('Ask Adil','À propos d’Adil');input.placeholder=dev?'help':tr('Ask about a project…','Une question sur un projet ?');input.value='';choices.replaceChildren();
- if(dev)run('help');else{answer.textContent=tr('Local Q&A based on my portfolio.','Réponses locales basées sur mon portfolio.');topics.slice(0,7).forEach(t=>add(choices,'button','',t[1+Number(fr)]).onclick=()=>answer.textContent=t[3]())}
+function openPanel(dev){terminal=dev;panel.classList.toggle('console',dev);panel.querySelector('h3').textContent=dev?'adil@studio:~$':tr('Ask Adil','À propos d’Adil');input.placeholder=dev?'help':tr('Type your question…','Écris ta question…');input.value='';choices.replaceChildren();
+ if(dev)run('help');else{
+  answer.replaceChildren();answer.setAttribute('role','log');
+  bubble(tr('Hi! I’m Adil’s portfolio assistant. Ask me about his work, studies or skills.','Salut ! Je suis l’assistant du portfolio d’Adil. Pose-moi une question sur ses projets, sa formation ou ses compétences.'));
+  for(const i of [6,2,1])add(choices,'button','',topics[i][1+Number(fr)]).onclick=()=>chat(topics[i][1+Number(fr)]);
+ }
  panel.showModal();input.focus()
 }
 $('#ask').onclick=()=>openPanel(false);$('#dev').onclick=()=>openPanel(true);
@@ -154,7 +188,7 @@ function particles(secretMode=false){
  requestAnimationFrame(animate)
  }requestAnimationFrame(animate)
 }
-if(!location.hash&&!reduced&&!scrollY)particles();
+const splash=$('#splash');if(location.hash||reduced||scrollY)splash.remove();else setTimeout(()=>splash.remove(),900);
 if(!reduced){
  const seams=['skills','contact'].map(id=>{
   let el=document.getElementById(id),wave=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -182,6 +216,6 @@ if(!reduced){
  }
 }
 const cards=all('#stack button');
-const tint=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)stack.style.backgroundColor=palettes[[0,3,1,2,4,5][cards.indexOf(e.target)]]}),{rootMargin:'-40% 0px -45% 0px'});
+const tint=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)stack.style.backgroundColor=palettes[[0,2,1,3,4][cards.indexOf(e.target)]]}),{rootMargin:'-40% 0px -45% 0px'});
 cards.forEach(card=>tint.observe(card));
 })();

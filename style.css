@@ -99,3 +99,17 @@ dialog h3{font-size:clamp(24px,4vw,46px);margin:26px 0 15px;letter-spacing:-.04e
 #contact #card a{display:inline-block;margin-top:10px}
 @media(prefers-reduced-motion:reduce){#burst{display:none}}
 @media(max-height:520px){#side{display:none}#pitch h2{font-size:25px;margin-bottom:10px}#pitch a{font-size:11px;padding:8px}#pitch{bottom:16%}#scrolltip{display:none}}
+.day #stats b{color:#19172c}
+#splash{position:fixed;inset:0;display:grid;place-items:center;z-index:99999;background:#100f19;pointer-events:none;animation:outAA .26s .38s both}
+#splash img{width:min(26vw,144px);animation:enterAA .45s both}
+@keyframes enterAA{from{transform:scale(.7);opacity:.2}}
+@keyframes outAA{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+#dock #ask{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:#c6b7ff;color:#19162a}
+#panel:not(.console){position:fixed;margin:auto 3vw 10dvh auto;width:min(410px,94vw);padding:20px;max-height:85dvh;background:#faf8f4;color:#171629}
+#panel h3{margin-bottom:14px}
+#panel #answer{margin:16px 0;overscroll-behavior:contain}
+#answer p{font:400 16px/1.45 Arial,sans-serif;padding:12px 14px;background:#ebe9f1;color:#171629;width:fit-content;max-width:90%;margin:8px 0;border-radius:16px 16px 16px 3px}
+#answer .question{margin-left:auto;background:#30265b;color:white;border-radius:16px 16px 3px}
+#panel input{font-size:16px}
+#panel form button{min-width:36px}

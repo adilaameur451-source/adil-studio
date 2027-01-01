@@ -133,6 +133,7 @@ function chat(q){
  if(/\b(qui|quels?|quelles?|comment|est|projets|competences|bonjour|etudes|parle|ses|fait|contacter|travaille)\b/.test(x))fr=true;
  else if(/\b(who|what|where|how|does|his|projects|skills|is|hello|study)\b/.test(x))fr=false;
  const say=(en,f,d)=>bubble(dar?d:tr(en,f));
+ if(/اسمه|اسمو|سميتو|سميتك|smiyto|smito|full name|nom complet|his name/.test(x+' '+q))return bubble('Adil Aameur · عادل اعمر');
  const key=x+' '+q;
  if(/sportsense|sport sense|\bage\b|old\b|prix|price|salary|ثمن|عمره|ch7al/.test(key))return say("I don’t have confirmed information on that. You can ask Adil at adilaameur451@gmail.com.","Je n’ai pas d’information confirmée à ce sujet. Écris à Adil à adilaameur451@gmail.com.","ما عنديش معلومة مؤكدة. سول عادل فـ adilaameur451@gmail.com");
  if(/contact|mail|joindre|reach|linkedin|twasl|ntasl|تواصل|إيميل|ايميل/.test(key))return bubble(topics[1][3]());
@@ -144,7 +145,7 @@ function chat(q){
  for(const [re,i] of [[/مهارات|تقنيات|skill|stack|tech|khdem b|خدم ب/,2],[/شهاد|cert/,5],[/مشاريع|مواقع|proje|site/,6]])if(re.test(key))return bubble(topics[i][3]());
  if(/فين|ساكن|fin|saken/.test(key))return bubble('عادل من الدار البيضاء، المغرب.');
  if(/لغة|لغات|lang/.test(key))return bubble('العربية، الفرنسية والإنجليزية.');
- if(/شكون|سلام|كيدير|chkon|chkoun|kaydir|salam/.test(key))return bubble('عادل عامر مطور ويب فول ستاك من كازا. كيصايب متاجر إلكترونية وواجهات تفاعلية.');
+ if(/شكون|سلام|كيدير|chkon|chkoun|kaydir|salam/.test(key))return bubble('عادل اعمر مطور ويب فول ستاك من كازا. كيصايب متاجر إلكترونية وواجهات تفاعلية.');
  }
  if(/^(hi|hello|bonjour|salut|hey)$|who is adil|qui est adil|what does adil do|que fait adil/.test(x))return say('Adil Aameur is a full-stack web developer in Casablanca who builds online stores and interactive websites.','Adil Aameur est développeur web full stack à Casablanca. Il crée des boutiques en ligne et des sites interactifs.');
  if(dar&&!/marbell|pharmadev|palmier|recipehub/.test(x))return bubble('ما عنديش هاد المعلومة. سولني على المشاريع، المهارات أو التكوين ديال عادل.');
